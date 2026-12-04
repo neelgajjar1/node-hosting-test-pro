@@ -1,0 +1,24 @@
+{
+  "name": "node-hosting-test-pro",
+  "version": "1.0.0",
+  "description": "Express app with real npm dependencies (incl. native modules sharp, bcrypt, better-sqlite3) plus benchmarks for testing Node.js hosting providers.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "compression": "^1.8.2",
+    "dayjs": "^1.11.23",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "morgan": "^1.12.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
