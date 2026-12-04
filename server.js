@@ -155,7 +155,10 @@ app.post("/api/validate", (req, res) => {
   res.status(r.success ? 200 : 400).json(r.success ? { ok: true, data: r.data } : { ok: false, issues: r.error.issues });
 });
 
-app.get("/", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+// Read the page once at startup. (res.sendFile refuses paths with dot-folders,
+// e.g. SiteGround runs apps from a ".nodeapp" folder, which caused a 404.)
+const indexHtml = fs.readFileSync(path.join(__dirname, "public", "index.html"), "utf8");
+app.get("/", (req, res) => res.type("html").send(indexHtml));
 app.use((req, res) => res.status(404).send("Not found"));
 
 const server = app.listen(PORT, () => console.log(`Server ${VERSION} running on port ${PORT}`));
