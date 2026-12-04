@@ -56,7 +56,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 
 fetch("/api/info").then(r => r.json()).then(d => {
-  $("ver").textContent = "{1F680} " + d.version + " - auto-deploy test";
+  $("ver").textContent = "🚀 " + d.version + " - auto-deploy test";
   $("info").innerHTML = Object.entries(d).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${esc(v)}</td></tr>`).join("");
 });
 fetch("/api/modules").then(r => r.json()).then(d => {
