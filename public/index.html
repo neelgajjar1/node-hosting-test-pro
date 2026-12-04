@@ -7,7 +7,7 @@
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-         background:#0b1020; color:#e2e8f0; padding:32px 16px; }
+         background:linear-gradient(160deg,#052e2b,#0b1020 60%); color:#e2e8f0; padding:32px 16px; }
   .wrap { max-width:860px; margin:0 auto; }
   h1 { margin:0 0 4px; font-size:28px; } h2 { font-size:18px; margin:28px 0 10px; }
   .sub { color:#94a3b8; margin:0 0 20px; }
@@ -22,10 +22,13 @@
   button:disabled { opacity:.6; cursor:default; }
   img { width:100%; border-radius:10px; margin-top:10px; display:block; }
   .total { font-size:15px; margin-top:12px; }
+  .badge { display:inline-block; background:#f97316; color:#fff; font-weight:700;
+           padding:6px 14px; border-radius:999px; margin-bottom:14px; font-size:14px; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="badge" id="ver">&#128640; loading version...</div>
   <h1>Node.js hosting test <span class="muted">· pro</span></h1>
   <p class="sub">Express app with real npm dependencies, including native (compiled) modules.</p>
 
@@ -53,6 +56,7 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 
 fetch("/api/info").then(r => r.json()).then(d => {
+  $("ver").textContent = "{1F680} " + d.version + " - auto-deploy test";
   $("info").innerHTML = Object.entries(d).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${esc(v)}</td></tr>`).join("");
 });
 fetch("/api/modules").then(r => r.json()).then(d => {

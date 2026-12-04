@@ -10,7 +10,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const VERSION = "pro-v1";
+const VERSION = "pro-v3";
 const PORT = process.env.PORT || 3000;
 const startedAt = Date.now();
 

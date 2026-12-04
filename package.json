@@ -1,6 +1,6 @@
 {
   "name": "node-hosting-test-pro",
-  "version": "1.0.0",
+  "version": "3.0.0",
   "description": "Express app with real npm dependencies (incl. native modules sharp, bcrypt, better-sqlite3) plus benchmarks for testing Node.js hosting providers.",
   "main": "server.js",
   "scripts": {
